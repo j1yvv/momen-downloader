@@ -67,9 +67,12 @@ def valid_video_url(value: str) -> bool:
         return False
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    lang = get_lang(context)
-    await update.message.reply_text(TEXT[lang]["welcome"])
-
+        member = await context.bot.get_chat_member("@j9yvv", update.effective_user.id)
+    if member.status not in ("member", "administrator", "creator"):
+        await update.message.reply_text("اشترك بالقناة أولاً: https://t.me/j9yvv")
+        return
+lang = get_lang(context)
+await update.message.reply_text(TEXT[lang]["welcome"])
 async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     lang = get_lang(context)
     await update.message.reply_text(TEXT[lang]["help"])
